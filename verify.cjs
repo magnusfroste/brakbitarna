@@ -105,7 +105,7 @@ ok(!/https?:\/\/(?!www\.skolappar\.org)/.test(las('index.html')), 'index.html la
 ok(/kotten\.js/.test(las('index.html')), 'kodsnutten kotten.js saknas');
 ok(/ljud\/lines\.js[\s\S]*ljud\/rosten\.js/.test(las('index.html')), 'lines.js måste laddas före rosten.js');
 ok(/MA\.1-3\.1\.4/.test(las('index.html')), 'Lgr22-punkten saknas i index.html');
-ok(/Tal i bråkform som del av helhet och del av antal/.test(las('index.html')), 'Lgr22-citatet saknas');
+ok(/Tal i bråkform som del av helhet och del av antal samt hur delarna benämns och uttrycks som enkla bråk\. Hur enkla bråk förhåller sig till naturliga tal\./.test(las('index.html')), 'Lgr22-citatet saknas eller är inte ordagrant');
 
 /* talorden för de tal som används – handskriven tabell */
 const TALFACIT = { 1: 'ett', 2: 'två', 3: 'tre', 4: 'fyra', 5: 'fem', 6: 'sex',
