@@ -101,7 +101,9 @@ Object.entries(rost).forEach(([t, h]) =>
 const las = f => fs.readFileSync(path.join(__dirname, 'public', f), 'utf8');
 const kod = las('app.js') + las('data.js') + las('index.html') + las('ljud/rosten.js');
 ok(!/speechSynthesis/.test(kod), 'talsyntes hittad i appens kod');
-ok(!/https?:\/\/(?!www\.skolappar\.org)/.test(las('index.html')), 'index.html laddar något utom skolappar.org');
+/* canonical, og:url och delningsbild (appens egen adress och katalogens bild) och länken till katalogsidan är metadata och länkar, inget som laddas */
+const DELNING = /(href|content)="https:\/\/(brakbitarna|www)\.skolappar\.org\/[^"]*"/g;
+ok(!/https?:\/\/(?!www\.skolappar\.org)/.test(las('index.html').replace(DELNING, '')), 'index.html laddar något utom skolappar.org');
 ok(/kotten\.js/.test(las('index.html')), 'kodsnutten kotten.js saknas');
 ok(/ljud\/lines\.js[\s\S]*ljud\/rosten\.js/.test(las('index.html')), 'lines.js måste laddas före rosten.js');
 ok(/MA\.1-3\.1\.4/.test(las('index.html')), 'Lgr22-punkten saknas i index.html');
