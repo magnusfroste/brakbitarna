@@ -8,7 +8,7 @@ const $ = (s) => document.querySelector(s);
 
 const S = {
   niva: 0, i: 0, stjarnor: [0, 0, 0], valda: [], klar: false, ljud: true,
-  fel: 0, hintad: false, shapes: [], samling: 0
+  fel: 0, hintad: false, shapes: [], samling: 0, steg: 0
 };
 
 let duk, ctx, scen;
@@ -234,6 +234,7 @@ function uppdateraRaknare() {
 
 function startaBild(tyst) {
   const u = uppgift(), n = niva();
+  S.steg += 1;
   S.valda = [];
   S.klar = false;
   S.fel = 0;
@@ -311,14 +312,19 @@ function maletNatt() {
   skicka('round_done', Math.round((S.samling / D.ANTAL) * 100));
   visaPrickar();
   layout();
+  /* vidare först när rösten har läst klart, och bara om barnet fortfarande är på samma bild */
+  const steg = S.steg;
   setTimeout(function () {
     $('#kotte').className = '';
     $('#kotte').innerHTML = kotten('glad');
-    if ($('#spel').hidden) return;
-    if (!S.klar) return;
-    S.i += 1;
-    if (S.i >= niva().uppgifter.length) return klartNiva();
-    startaBild();
+    window.__rostNar(function () {
+      if (steg !== S.steg) return;
+      if ($('#spel').hidden) return;
+      if (!S.klar) return;
+      S.i += 1;
+      if (S.i >= niva().uppgifter.length) return klartNiva();
+      startaBild();
+    });
   }, 1500);
 }
 
